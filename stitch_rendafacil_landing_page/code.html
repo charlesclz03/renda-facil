@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Renda Fácil - Rental Contracts on Autopilot</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#2DD4BF", // Vibrant Cyan/Electric Green
+            "background-light": "#F7FAFC",
+            "background-dark": "#0D1117",
+            "surface-dark": "#161B22",
+            "border-dark": "#30363D",
+            "text-light-primary": "#1A202C",
+            "text-light-secondary": "#4A5568",
+            "text-dark-primary": "#E6EDF3",
+            "text-dark-secondary": "#8B949E",
+          },
+          fontFamily: {
+            display: ["Poppins", "sans-serif"],
+            body: ["Roboto", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.75rem", // 12px
+            lg: "1rem", // 16px
+            xl: "1.25rem", // 20px
+          },
+          boxShadow: {
+            'card': '0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)',
+            'card-hover': '0px 0px 0px 4px rgba(45, 212, 191, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.05)',
+            'button': '0 4px 14px 0 rgba(45, 212, 191, 0.39)',
+            'button-hover': '0 6px 20px 0 rgba(45, 212, 191, 0.45)',
+            'security-glow-green': '0 0 15px 5px rgba(34, 197, 94, 0.3), 0 0 25px 8px rgba(34, 197, 94, 0.2)',
+            'security-glow-primary': '0 0 15px 5px rgba(45, 212, 191, 0.3), 0 0 25px 8px rgba(45, 212, 191, 0.2)',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 15px 5px rgba(45, 212, 191, 0.2), 0 6px 20px 0 rgba(45, 212, 191, 0.45)' },
+              '50%': { boxShadow: '0 0 25px 8px rgba(45, 212, 191, 0.3), 0 6px 20px 0 rgba(45, 212, 191, 0.45)' },
+            },
+            fastPulseGlow: {
+                '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 15px 5px rgba(45, 212, 191, 0.3)' },
+                '50%': { transform: 'scale(1.03)', boxShadow: '0 0 28px 10px rgba(45, 212, 191, 0.4)' },
+            },
+            shimmer: {
+                '0%': { backgroundPosition: '-100% 0' },
+                '100%': { backgroundPosition: '200% 0' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateX(-20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.9)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            'backgroundPulse': {
+              '0%, 100%': { transform: 'scale(var(--bg-scale, 1))' },
+              '50%': { transform: 'scale(calc(var(--bg-scale, 1) + 0.008))' },
+            },
+            'iridescentShimmer': {
+              '0%, 100%': { opacity: '0' },
+              '50%': { opacity: '1' },
+            },
+            'securityPulseGreen': {
+              '0%, 100%': { boxShadow: '0 0 15px 5px rgba(34, 197, 94, 0.2)', color: 'rgb(74 222 128)' },
+              '50%': { boxShadow: '0 0 25px 8px rgba(34, 197, 94, 0.35)', color: 'rgb(134 239 172)' },
+            },
+            'securityPulsePrimary': {
+              '0%, 100%': { boxShadow: '0 0 15px 5px rgba(45, 212, 191, 0.2)', color: 'rgb(45 212 191)' },
+              '50%': { boxShadow: '0 0 25px 8px rgba(45, 212, 191, 0.35)', color: 'rgb(94 234 212)' },
+            },
+          },
+          animation: {
+            'pulse-glow': 'pulseGlow 2.5s infinite ease-in-out',
+            'fast-pulse-glow': 'fastPulseGlow 1.5s infinite ease-in-out',
+            'shimmer': 'shimmer 3s infinite linear',
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'slide-in': 'slideIn 0.8s ease-out forwards',
+            'pop-in': 'popIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+            'background-pulse': 'backgroundPulse ease-in-out infinite',
+            'iridescent-shimmer': 'iridescentShimmer ease-in-out infinite',
+            'security-pulse-green': 'securityPulseGreen 3s infinite ease-in-out',
+            'security-pulse-primary': 'securityPulsePrimary 3s infinite ease-in-out',
+          }
+        },
+      },
+    };
+  </script>
+<style>:root {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --bg-anim-duration: 12s;
+    --bg-scale: 1.0;
+    --bg-ripple-x: 50%;
+    --bg-ripple-y: 50%;
+    --bg-ripple-scale: 0;
+    --bg-ripple-opacity: 0;
+    --bg-ripple-color: rgba(45, 212, 191, 0.08);
+    }
+.dark body {
+    background-color: #0D1117
+    }
+.azulejo-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA6BSyS9CPCDyH7MCMQocFvNKNlxaHg0y8UVw_T9BTfJiNw8MspKgCAS9N2I07SUFDwJe0Lpe35oNT5yXwVMfAKnPmZqXKQXNaLQo_oekwamaOHki1A2G03-QC7XmOUyqt20j8gz2KgL7gAaAixJd23UwGO3_pDL_gonHNkyjVc_l24FhNngiZQ5z7QU8Ed65QwN6abRKuOaCQNzSFX3xygAEMCZcTU0bfGr9JML1-wyPQbM-iZNzo02FKQcMeZuWTlAWPsjBnfcak);
+    background-size: 512px;
+    position: fixed;
+    inset: -10px;z-index: -1;
+    opacity: 0.2;
+    animation-name: backgroundPulse;
+    animation-duration: var(--bg-anim-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    transition: opacity 0.5s, transform 0.3s ease-out, --bg-anim-duration 0.8s ease-out, --bg-scale 0.8s ease-out;
+    will-change: transform, opacity;
+    overflow: hidden;
+    }
+.azulejo-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(45, 212, 191, 0.08) 0%, transparent 40%);
+    background-size: 150% 150%;
+    animation-name: iridescentShimmer;
+    animation-duration: var(--bg-anim-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    transition: opacity 0.5s, background-position 0.3s ease-out, --bg-anim-duration 0.8s ease-out;
+    will-change: opacity, background-position;
+    mix-blend-mode: color-dodge;
+    }
+.azulejo-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--bg-ripple-x) var(--bg-ripple-y), var(--bg-ripple-color) 0%, transparent 30%);
+    transform: scale(var(--bg-ripple-scale));
+    opacity: var(--bg-ripple-opacity);
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    mix-blend-mode: color-dodge;
+}
+.security-pulse-trigger:hover ~ .azulejo-bg::after {
+    --bg-ripple-scale: 1;
+    --bg-ripple-opacity: 1;
+}
+.text-glow {
+    text-shadow: 0 0 12px theme("colors.primary / 60%")
+    }
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s, box-shadow 0.3s
+    }
+.card-3d:hover {
+    transform: translatey(-8px) rotatex(5deg)
+    }
+.hero-glow-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none
+    }
+.hero-glow-container::before {
+    content: "";
+    position: absolute;
+    top: var(--mouse-y);
+    left: var(--mouse-x);
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    background-image: radial-gradient(circle at center, rgba(45, 212, 191, 0.15) 0%, transparent 70%);
+    transition: top 0.3s ease-out, left 0.3s ease-out;
+    will-change: top, left
+    }
+.glassmorphism {
+    background: radial-gradient(70% 70% at 50% 120%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.3)
+    }
+.shimmer-effect::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(110deg, transparent 20%, rgba(45, 212, 191, 0.4) 50%, transparent 80%);
+    background-size: 200% 100%;
+    opacity: 0.8;
+    z-index: 1;
+    animation: shimmer 4s infinite cubic-bezier(0.4, 0, 0.2, 1)
+    }
+.text-deboss {
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2)
+    }
+.scroll-reveal {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translatey(30px)
+    }
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translatey(0)
+    }
+.scroll-reveal.is-visible .micro-animation {
+    animation-play-state: running
+    }
+.local-element {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+      transform: translateY(-10px);
+    }
+.local-element.visible {
+      display: inline-flex;opacity: 1;
+      transform: translateY(0);
+    }
+.local-element.hidden {
+      display: none;
+    }
+.ref-highlight {
+        transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    }
+.ref-highlight.active {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3), 0px 8px 24px rgba(0, 0, 0, 0.3);
+    }</style>
+</head>
+<body class="dark bg-background-dark font-body text-text-dark-secondary antialiased">
+<div class="azulejo-bg"></div>
+<div class="relative min-h-screen">
+<header class="fixed top-0 left-0 right-0 z-30 bg-background-dark/80 backdrop-blur-lg border-b border-white/10">
+<div class="container mx-auto px-6 py-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 text-primary p-2 rounded-lg">
+<span class="material-icons-outlined">real_estate_agent</span>
+</div>
+<span class="text-2xl font-bold font-display text-text-dark-primary">Renda Fácil</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hidden md:block hover:text-primary transition-colors" href="#pricing">Pricing</a>
+<a class="hidden md:block hover:text-primary transition-colors" href="#faq">FAQ</a>
+<button class="bg-surface-dark text-text-dark-primary font-bold py-2 px-5 rounded-lg hover:text-primary border border-border-dark hover:border-primary/50 transition-all duration-300">Login</button>
+</div>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-24">
+<section class="relative py-20 md:py-32">
+<div class="hero-glow-container"></div>
+<div class="container mx-auto px-6 text-center relative z-10">
+<h1 class="text-4xl md:text-6xl font-bold font-display text-text-dark-primary leading-tight max-w-4xl mx-auto">
+            Rental Contracts on <span class="text-primary text-glow">Autopilot.</span>
+</h1>
+<h2 class="text-lg md:text-xl mt-6 max-w-3xl mx-auto text-text-dark-secondary" id="hero-subheadline">
+            Get Signed and Collecting Rent in Minutes. <span id="geo-context-prefix">Legally Bulletproof<span class="local-element ml-1">in <span class="font-semibold text-primary/90" id="user-location-placeholder">your area</span></span>, </span>Digitally Signed (QES), and fully compliant with NRAU 2024. <span class="transition-all duration-300" id="hero-speed-focus">Stop waiting. Start renting.</span>
+</h2>
+<div class="mt-12">
+<a class="bg-primary text-background-dark font-bold text-lg py-4 px-8 rounded-lg inline-flex items-center gap-2 transition-all duration-300 ease-in-out shadow-button transform-gpu hover:shadow-button-hover hover:-translate-y-1 hover:scale-105 hover:animate-pulse-glow active:scale-95 active:translate-y-0.5 active:shadow-inner" href="#pricing" id="cta-button" onclick="playClickSound(); return true;">
+              Create Contract Now
+              <span class="text-sm font-medium text-black/60">(Start in 60 Seconds)</span>
+</a>
+</div>
+</div>
+</section>
+<section class="py-20" id="how-it-works">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl font-bold font-display text-text-dark-primary" id="how-it-works-headline">Stop Waiting. Start Renting.</h2>
+<p class="mt-4 text-lg text-text-dark-secondary max-w-2xl mx-auto">A simple, secure, and legally-binding process that takes minutes, not weeks.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="scroll-reveal bg-surface-dark/80 backdrop-blur-sm p-8 rounded-xl border border-white/10 shadow-card hover:shadow-card-hover card-3d ref-highlight" id="how-it-works-step-1">
+<div class="flex items-center gap-4 mb-4">
+<div class="bg-primary/10 text-primary w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold">1</div>
+<h3 class="text-xl font-bold font-display text-text-dark-primary">Create</h3>
+</div>
+<p class="mb-4">Fill in property, tenant, and contract details using our guided wizard. Pre-filled with legally-vetted clauses.</p>
+<div class="micro-animation animate-fade-in-up [animation-play-state:paused] opacity-0" style="animation-delay: 300ms;">
+<span class="inline-flex items-center gap-2 bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
+<span class="material-icons-outlined text-base">file_copy</span>
+                  1000+ Clauses Available
+                </span>
+</div>
+</div>
+<div class="scroll-reveal bg-surface-dark/80 backdrop-blur-sm p-8 rounded-xl border border-white/10 shadow-card hover:shadow-card-hover card-3d relative group" style="transition-delay: 200ms;">
+<div class="flex items-center gap-4 mb-4">
+<div class="bg-primary/10 text-primary w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold">2</div>
+<h3 class="text-xl font-bold font-display text-text-dark-primary">Validate</h3>
+</div>
+<p class="mb-4">Our system automatically checks for compliance and completeness, ensuring your contract is bulletproof.</p>
+<div class="micro-animation animate-pop-in [animation-play-state:paused] opacity-0 security-pulse-trigger" onmouseout="this.parentElement.classList.remove('is-pulsing')" onmouseover="this.parentElement.classList.add('is-pulsing')" style="animation-delay: 300ms;">
+<div class="inline-flex items-center gap-2 bg-green-500/10 text-green-400 text-sm font-medium px-3 py-1 rounded-full animate-security-pulse-green">
+<span class="material-icons-outlined text-base">check_circle</span>
+                  Compliance Check: Pass
+                </div>
+</div>
+</div>
+<div class="scroll-reveal bg-surface-dark/80 backdrop-blur-sm p-8 rounded-xl border border-white/10 shadow-card hover:shadow-card-hover card-3d" style="transition-delay: 400ms;">
+<div class="flex items-center gap-4 mb-4">
+<div class="bg-primary/10 text-primary w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold">3</div>
+<h3 class="text-xl font-bold font-display text-text-dark-primary">Sign</h3>
+</div>
+<p class="mb-4">All parties sign digitally with Qualified Electronic Signatures (QES), the highest legal standard.</p>
+<div class="micro-animation animate-slide-in [animation-play-state:paused] opacity-0" style="animation-delay: 300ms;">
+<span class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 text-sm font-medium px-3 py-1 rounded-full">
+<span class="material-icons-outlined text-base">badge</span>
+                  eIDAS Certified (QES)
+                </span>
+</div>
+</div>
+<div class="scroll-reveal bg-surface-dark/80 backdrop-blur-sm p-8 rounded-xl border border-white/10 shadow-card hover:shadow-card-hover card-3d" style="transition-delay: 600ms;">
+<div class="flex items-center gap-4 mb-4">
+<div class="bg-primary/10 text-primary w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold">4</div>
+<h3 class="text-xl font-bold font-display text-text-dark-primary">Done</h3>
+</div>
+<p>Your contract is legally active. Start collecting rent with peace of mind. All documents are securely stored.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-10">
+<div class="container mx-auto px-6">
+<div class="bg-surface-dark/80 backdrop-blur-sm rounded-xl border border-white/10 p-6">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center relative items-center justify-items-center">
+<div class="local-element hidden order-first lg:order-1 items-center justify-center gap-3 p-2 rounded-lg border border-primary/20 bg-primary/10 ring-2 ring-primary/20" id="local-compliance-badge">
+<span class="material-icons-outlined text-primary">location_city</span>
+<span class="font-medium text-text-dark-secondary text-sm" id="local-compliance-text">APEMIP Member</span>
+</div>
+<div class="flex items-center justify-center gap-3 lg:order-2">
+<span class="material-icons-outlined text-primary">verified</span>
+<span class="font-medium text-text-dark-secondary">NRAU 2024 Compliant</span>
+</div>
+<div class="flex items-center justify-center gap-3 lg:order-3">
+<span class="material-icons-outlined text-primary">gpp_good</span>
+<span class="font-medium text-text-dark-secondary">GDPR Ready</span>
+</div>
+<div class="flex items-center justify-center gap-3 lg:order-4">
+<span class="material-icons-outlined text-primary">badge</span>
+<span class="font-medium text-text-dark-secondary">eIDAS Certified Signatures</span>
+</div>
+<div class="security-pulse-trigger flex items-center justify-center gap-3 p-2 rounded-lg lg:order-5" onmouseout="this.parentElement.classList.remove('is-pulsing-primary')" onmouseover="this.parentElement.classList.add('is-pulsing-primary')">
+<span class="material-icons-outlined text-primary animate-security-pulse-primary rounded-full p-1">lock</span>
+<span class="font-medium text-text-dark-secondary">Bank-Level Security</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 overflow-x-hidden" id="value-features-section">
+<div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+<div class="scroll-reveal">
+<span class="text-primary font-semibold">FEATURES</span>
+<h2 class="text-4xl font-bold font-display mt-2 text-text-dark-primary micro-animation animate-fade-in-up [animation-play-state:paused] opacity-0" style="animation-delay: 200ms;">Your Contract, Built on Portuguese Law, Managed by You</h2>
+<p class="mt-4 text-lg text-text-dark-secondary micro-animation animate-fade-in-up [animation-play-state:paused] opacity-0" id="feature-section-intro" style="animation-delay: 400ms;">We handle the legal complexity so you can focus on what matters: your investment.</p>
+<div class="mt-8 space-y-6">
+<div class="scroll-reveal flex items-start gap-4 ref-highlight" id="feature-legal-peace" style="transition-delay: 600ms;">
+<span class="material-icons-outlined text-primary mt-1">gavel</span>
+<div>
+<h3 class="font-bold text-text-dark-primary">Legal Peace of Mind</h3>
+<p class="mb-2">Our contracts are drafted and continuously updated by legal experts to comply with the latest regulations, protecting you from legal pitfalls.</p>
+<p class="text-xs text-primary/70 font-mono micro-animation animate-fade-in-up [animation-play-state:paused] opacity-0" style="animation-delay: 800ms;">// Dev Insight: Integrates with Diário da República for real-time legal updates.</p>
+</div>
+</div>
+<div class="scroll-reveal flex items-start gap-4" style="transition-delay: 800ms;">
+<span class="material-icons-outlined text-primary mt-1">cloud_download</span>
+<div>
+<h3 class="font-bold text-text-dark-primary">Data Portability</h3>
+<p class="mb-2">Your data is yours. Easily export all contracts, tenant information, and payment histories at any time. No lock-in, ever.</p>
+<p class="text-xs text-primary/70 font-mono micro-animation animate-fade-in-up [animation-play-state:paused] opacity-0" style="animation-delay: 1000ms;">// Dev Insight: JSON &amp; CSV export APIs available for seamless data integration.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="perspective-[800px]">
+<div class="scroll-reveal bg-surface-dark/80 backdrop-blur-sm p-3 rounded-xl border border-white/10 transition-transform duration-300 transform hover:rotate-y-3 hover:scale-105" style="transition-delay: 300ms;">
+<img alt="A modern and clean living room interior, representing a rental property" class="rounded-lg object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpBESRaBdM-GDwulQkFt9OD3j7QsgYWVhPj_nn1S945Ua0xunJIQmsyQr3Tm5Rz9xh1eWMmj0yR1PaPuwfo30ybRWIFcvzVG7BspdUixv_Mfe4I8YmTI9Po8nkLKI66XIGkVkmNlZO-C68RoaPej9MwLeeVqUSXTbxsIuBhVURZedkh8d_wAG-kpeF3h_N0VMeOh74_bmHqEDIqGsBOrH7aojZgoSRadCdf1rDqTTddL912x5_x-QLsGXdyncjfg32Kqn2yQLb1jQ"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-surface-dark/80 border-y border-white/10" id="pricing">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12 md:mb-16">
+<h2 class="text-4xl font-bold font-display text-text-dark-primary">Simple, Transparent Pricing</h2>
+<p class="mt-4 text-lg text-text-dark-secondary max-w-2xl mx-auto">Choose the plan that's right for you. No hidden fees.</p>
+</div>
+<div class="max-w-4xl mx-auto lg:hidden">
+<div class="flex border-b border-border-dark" x-data="{ activeTab: 'basico' }">
+<button :class="{ 'text-primary border-b-2 border-primary': activeTab === 'basico', 'text-text-dark-secondary hover:text-text-dark-primary': activeTab !== 'basico' }" @click="activeTab = 'basico'; document.getElementById('pricing-carousel').scrollLeft = 0;" class="flex-1 py-3 px-1 text-center font-semibold transition-colors duration-300">Básico</button>
+<button :class="{ 'text-primary border-b-2 border-primary': activeTab === 'profissional', 'text-text-dark-secondary hover:text-text-dark-primary': activeTab !== 'profissional' }" @click="activeTab = 'profissional'; document.getElementById('pricing-carousel').scrollLeft = document.getElementById('pricing-carousel').offsetWidth;" class="flex-1 py-3 px-1 text-center font-semibold transition-colors duration-300">Profissional</button>
+<button :class="{ 'text-primary border-b-2 border-primary': activeTab === 'agencia', 'text-text-dark-secondary hover:text-text-dark-primary': activeTab !== 'agencia' }" @click="activeTab = 'agencia'; document.getElementById('pricing-carousel').scrollLeft = document.getElementById('pricing-carousel').offsetWidth * 2;" class="flex-1 py-3 px-1 text-center font-semibold transition-colors duration-300">Agência</button>
+</div>
+</div>
+<div class="mt-8 lg:mt-0">
+<div class="lg:grid lg:grid-cols-3 lg:gap-8 lg:items-start">
+<div class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth lg:contents" id="pricing-carousel">
+<div class="flex-shrink-0 w-full snap-center lg:w-auto">
+<div class="glassmorphism p-6 sm:p-8 rounded-xl relative overflow-hidden card-3d border-2 border-primary ring-4 ring-primary/30 shimmer-effect h-full flex flex-col">
+<div class="absolute -top-12 -right-12 text-primary/10 z-0">
+<span class="material-icons-outlined" style="font-size: 128px;">sell</span>
+</div>
+<div class="relative z-10 flex-grow flex flex-col">
+<h3 class="text-2xl font-bold font-display text-text-dark-primary text-deboss">Básico</h3>
+<p class="text-text-dark-secondary mt-2 text-deboss">Perfect for single properties or getting started.</p>
+<p class="text-4xl font-bold text-text-dark-primary mt-6 text-deboss">€37 <span class="text-lg font-medium text-text-dark-secondary">Flat Fee</span></p>
+<p class="text-sm text-text-dark-secondary mt-1 text-deboss">Pay-Per-Use</p>
+<ul class="mt-8 space-y-4 text-text-dark-secondary flex-grow">
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>NRAU 2024 Compliant Contract</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Qualified Electronic Signatures</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Secure Document Storage</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Email &amp; Chat Support</li>
+</ul>
+<button class="w-full bg-primary text-background-dark font-bold py-3 mt-8 rounded-lg transition-all duration-300 shadow-button hover:shadow-button-hover hover:scale-105">Get Started</button>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-full snap-center lg:w-auto">
+<div class="glassmorphism p-6 sm:p-8 rounded-xl relative overflow-hidden card-3d h-full flex flex-col">
+<div class="absolute -top-12 -right-12 text-primary/10 z-0">
+<span class="material-icons-outlined" style="font-size: 128px;">business_center</span>
+</div>
+<div class="relative z-10 flex-grow flex flex-col">
+<div class="flex justify-between items-center">
+<h3 class="text-2xl font-bold font-display text-text-dark-primary text-deboss">Profissional</h3>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">Save 20% Annually</span>
+</div>
+<p class="text-text-dark-secondary mt-2 text-deboss">For landlords managing multiple properties.</p>
+<p class="text-4xl font-bold text-text-dark-primary mt-6 text-deboss">€6.99 <span class="text-lg font-medium text-text-dark-secondary">/ property / month</span></p>
+<p class="text-sm text-text-dark-secondary mt-1 text-deboss">Unlimited contracts</p>
+<ul class="mt-8 space-y-4 text-text-dark-secondary flex-grow">
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Everything in Básico, plus:</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Property Dashboard</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Automated Rent Reminders</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Expense Tracking</li>
+</ul>
+<button class="w-full bg-white/5 border border-white/10 text-text-dark-primary font-bold py-3 mt-8 rounded-lg hover:bg-white/10 transition-colors">Choose Plan</button>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-full snap-center lg:w-auto">
+<div class="glassmorphism p-6 sm:p-8 rounded-xl relative overflow-hidden card-3d h-full flex flex-col">
+<div class="absolute -top-12 -right-12 text-primary/10 z-0">
+<span class="material-icons-outlined" style="font-size: 128px;">apartment</span>
+</div>
+<div class="relative z-10 flex-grow flex flex-col">
+<h3 class="text-2xl font-bold font-display text-text-dark-primary text-deboss">Agência</h3>
+<p class="text-text-dark-secondary mt-2 text-deboss">Custom solutions for real estate agencies.</p>
+<p class="text-4xl font-bold text-text-dark-primary mt-6 text-deboss">Let's Talk</p>
+<p class="text-sm text-text-dark-secondary mt-1 text-deboss">For teams &amp; agencies</p>
+<ul class="mt-8 space-y-4 text-text-dark-secondary flex-grow">
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Everything in Profissional, plus:</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Unlimited Properties</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>White-labeling &amp; Branding</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>API Access</li>
+<li class="flex items-center gap-3 text-deboss"><span class="material-icons-outlined text-primary">check</span>Dedicated Account Manager</li>
+</ul>
+<button class="w-full bg-white/5 border border-white/10 text-text-dark-primary font-bold py-3 mt-8 rounded-lg hover:bg-white/10 transition-colors">Contact Sales</button>
+</div>
+</div>
+</div>
+</div>
+</div></div></div></section>
+<section class="py-20" id="faq">
+<div class="container mx-auto px-6 max-w-4xl">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold font-display text-text-dark-primary">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-4">
+<details class="group bg-surface-dark/80 backdrop-blur-sm p-6 rounded-xl border border-white/10 transition-all duration-300 hover:border-primary/50">
+<summary class="flex justify-between items-center cursor-pointer font-medium text-text-dark-primary group-open:text-primary list-none">
+                Is the digital signature legally valid?
+                <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-dark-secondary">Absolutely. We use Qualified Electronic Signatures (QES), which hold the same legal weight as a handwritten signature under EU eIDAS regulations and are fully compliant with Portuguese law.</p>
+</details>
+<details class="group bg-surface-dark/80 backdrop-blur-sm p-6 rounded-xl border border-white/10 transition-all duration-300 hover:border-primary/50">
+<summary class="flex justify-between items-center cursor-pointer font-medium text-text-dark-primary group-open:text-primary list-none">
+                What happens after the contract is signed?
+                <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-dark-secondary">Once all parties have signed, a final, legally-binding PDF copy is generated and sent to everyone. The document is also securely stored in your Renda Fácil account for easy access anytime.</p>
+</details>
+<details class="group bg-surface-dark/80 backdrop-blur-sm p-6 rounded-xl border border-white/10 transition-all duration-300 hover:border-primary/50">
+<summary class="flex justify-between items-center cursor-pointer font-medium text-text-dark-primary group-open:text-primary list-none">
+                Can I customize the rental contract?
+                <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-dark-secondary">Our contracts include legally-vetted standard clauses. You can add custom addendums or specific clauses, but we recommend consulting with a legal professional for any major modifications to ensure continued compliance.</p>
+</details>
+<details class="group bg-surface-dark/80 backdrop-blur-sm p-6 rounded-xl border border-white/10 transition-all duration-300 hover:border-primary/50">
+<summary class="flex justify-between items-center cursor-pointer font-medium text-text-dark-primary group-open:text-primary list-none">
+                How is my data protected?
+                <span class="material-icons-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-dark-secondary">We use bank-level encryption (AES-256) for all data, both in transit and at rest. Our infrastructure is GDPR compliant, and we adhere to the highest standards of data privacy and security. Your information is safe with us.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-dark/80 backdrop-blur-sm border-t border-white/10">
+<div class="container mx-auto px-6 py-8">
+<div class="flex flex-col md:flex-row justify-between items-center text-sm">
+<p class="text-text-dark-secondary">© 2024 Renda Fácil. All rights reserved.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script>
+    document.addEventListener('mousemove', function(e) {
+        document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+        document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+    });
+    const setupRippleEffect = () => {
+        const triggers = document.querySelectorAll('.security-pulse-trigger');
+        const root = document.documentElement;
+        triggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                const rect = trigger.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                root.style.setProperty('--bg-ripple-x', `${x}px`);
+                root.style.setProperty('--bg-ripple-y', `${y}px`);
+                let rippleColor = 'rgba(34, 197, 94, 0.1)'; // Default green for Validate
+                if (trigger.querySelector('.animate-security-pulse-primary')) {
+                    rippleColor = 'rgba(45, 212, 191, 0.1)'; // Primary color for Bank Security
+                }
+                root.style.setProperty('--bg-ripple-color', rippleColor);
+                // Add a slight, temporary boost to the main background pulse
+                root.style.setProperty('--bg-scale', '1.005');
+                root.style.setProperty('--bg-anim-duration', '4s');
+                // Trigger ripple
+                root.style.setProperty('--bg-ripple-scale', '1.5');
+                root.style.setProperty('--bg-ripple-opacity', '0.6');
+            });
+            trigger.addEventListener('mouseleave', () => {
+                // Fade out ripple
+                root.style.setProperty('--bg-ripple-scale', '0');
+                root.style.setProperty('--bg-ripple-opacity', '0');
+                // Reset background pulse to its serene state (respecting scroll state)
+                if (!isScrolling) {
+                     root.style.setProperty('--bg-scale', '1.0');
+                     root.style.setProperty('--bg-anim-duration', '12s');
+                }
+            });
+        });
+    };
+    const clickSound = new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTSEhAAAAA1gAAA1VAAAAARRAYVVJDAAAAAAAB3+4jvwRo2zAplG/oPG8rurOa0o+3iQYi4//9z/QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB3/4jgSQaASwwjQRKCaA/AmgP4DOD//3P9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEFqZ2l0YV93aG9vc2gAAAAAAH//uI5EaQEAAEAZa2u7+vYAAAACgAAAa0AAANkP/9T/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV-");
+    clickSound.volume = 0.5;
+    function playClickSound() {
+        if (navigator.vibrate) {
+            navigator.vibrate(50); // Haptic feedback
+        }
+        clickSound.currentTime = 0;
+        clickSound.play();
+    }
+    // Scroll reveal logic
+    const scrollElements = document.querySelectorAll(".scroll-reveal");
+    const elementInView = (el, dividend = 1) => {
+      const elementTop = el.getBoundingClientRect().top;
+      return (
+        elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+      );
+    };
+    const displayScrollElement = (element) => {
+      element.classList.add("is-visible");
+    };
+    const hideScrollElement = (element) => {
+      element.classList.remove("is-visible");
+    };
+    const handleScrollAnimation = () => {
+      scrollElements.forEach((el) => {
+        if (elementInView(el, 1.25)) {
+          displayScrollElement(el);
+        }
+      });
+    }
+    window.addEventListener("scroll", () => { 
+      handleScrollAnimation();
+    });
+    // Scroll-triggered background intensity
+    let scrollTimeout;
+    let isScrolling = false;
+    const root = document.documentElement;
+    window.addEventListener('scroll', () => {
+        isScrolling = true;
+        root.style.setProperty('--bg-anim-duration', '4s');
+        root.style.setProperty('--bg-scale', '1.005');
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            isScrolling = false;
+            root.style.setProperty('--bg-anim-duration', '12s');
+            root.style.setProperty('--bg-scale', '1.0');
+        }, 150);
+    }, { passive: true });
+    // Geo-Contextual Logic
+    const geoPersonalize = async () => {
+        try {
+            const response = await fetch('https://ipapi.co/json/');
+            if (!response.ok) throw new Error('Geo-IP fetch failed');
+            const data = await response.json();
+            const city = data.city;
+            const region = data.region;
+            const country_code = data.country_code;
+            if (country_code === 'PT' && (city || region)) {
+                const location = city || region;
+                const userLocationSpan = document.getElementById('user-location-placeholder');
+                const geoContextPrefix = document.querySelector('#geo-context-prefix .local-element');
+                if (userLocationSpan && geoContextPrefix) {
+                    userLocationSpan.textContent = location;
+                    geoContextPrefix.classList.add('visible');
+                }
+                const localBadge = document.getElementById('local-compliance-badge');
+                if (localBadge) {
+                    if (region === 'Lisbon' || region === 'Porto') {
+                        document.getElementById('local-compliance-text').textContent = "APEMIP Member";
+                        localBadge.classList.remove('hidden');
+                        localBadge.classList.add('visible');
+                    }
+                }
+            } else {
+                 const geoContextPrefix = document.querySelector('#geo-context-prefix .local-element');
+                 if(geoContextPrefix) geoContextPrefix.classList.add('hidden');
+            }
+        } catch (error) {
+            console.warn('Could not determine user location:', error);
+             const geoContextPrefix = document.querySelector('#geo-context-prefix .local-element');
+             if(geoContextPrefix) geoContextPrefix.classList.add('hidden');
+        }
+    };
+    // Referral Source Content Tailoring
+    const tailorContentFromReferrer = () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const source = urlParams.get('ref');
+        if (!source) return;
+        // Example 1: User from a legal blog
+        if (source === 'legal-blog') {
+            const howItWorksHeadline = document.getElementById('how-it-works-headline');
+            if(howItWorksHeadline) howItWorksHeadline.innerHTML = 'Skip the <span class="text-primary text-glow">Legal Drafts</span>. Start Renting.';
+            const step1Card = document.getElementById('how-it-works-step-1');
+            if (step1Card) {
+                setTimeout(() => step1Card.classList.add('active'), 500); // Add subtle highlight after a delay
+            }
+        }
+        // Example 2: User from a property management forum
+        if (source === 'prop-forum') {
+            const featureIntro = document.getElementById('feature-section-intro');
+            if(featureIntro) featureIntro.textContent = 'Built by property managers, for property managers. We handle the legal complexity so you can secure your investment and scale your portfolio.';
+            const legalPeaceFeature = document.getElementById('feature-legal-peace');
+            if (legalPeaceFeature) {
+                setTimeout(() => legalPeaceFeature.classList.add('active'), 500);
+            }
+        }
+        // Example 3: User from a social media ad focused on speed
+        if (source === 'social-speed') {
+            const speedFocusText = document.getElementById('hero-speed-focus');
+            if (speedFocusText) speedFocusText.classList.add('font-bold', 'text-text-dark-primary');
+            const ctaButton = document.getElementById('cta-button');
+            if (ctaButton) {
+                ctaButton.classList.remove('hover:animate-pulse-glow');
+                ctaButton.classList.add('animate-fast-pulse-glow');
+            }
+        }
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      setupRippleEffect();
+      handleScrollAnimation();
+      geoPersonalize();
+      tailorContentFromReferrer(); // Run the content tailoring logic
+    });
+</script>
+</body></html>

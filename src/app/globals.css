@@ -1,0 +1,197 @@
+/**
+ * Global Styles
+ * 
+ * Design System: DESIGN.md
+ * Font: Inter (loaded from Google Fonts)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --text-primary: #212529;
+    --text-secondary: #6C757D;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    --border-primary: #DEE2E6;
+  }
+
+  .dark {
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --bg-primary: #111827;
+    --bg-secondary: #1F2937;
+    --border-primary: #374151;
+  }
+
+  html {
+    /* Enforce 8-point spacing system baseline */
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-sans;
+  }
+  
+  /* Dark mode body styles */
+  .dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  /* Heading Defaults */
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  p {
+    @apply text-body;
+  }
+
+  /* Focus Styles - Accessible and on-brand */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-brand ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Card Component (The "Azulejo" Tile) */
+  .card {
+    @apply bg-bg-primary border border-border-primary rounded-card shadow-card;
+  }
+  
+  .dark .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* Button Variants */
+  .btn-primary {
+    @apply bg-accent-cta text-white font-semibold py-3 px-6 rounded-md;
+    @apply hover:bg-accent-cta/90 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-cta focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-primary text-primary-brand font-semibold py-3 px-6 rounded-md;
+    @apply border border-primary-brand;
+    @apply hover:bg-primary-brand/5 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-brand focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-premium {
+    @apply bg-accent-premium text-white font-semibold py-3 px-6 rounded-md;
+    @apply hover:bg-accent-premium/90 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-premium focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Input Fields */
+  .input-field {
+    @apply w-full px-4 py-3 border border-border-primary rounded-md;
+    @apply bg-white dark:bg-gray-800 text-text-primary dark:text-white;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-brand focus:border-primary-brand;
+    @apply transition-colors;
+    @apply disabled:bg-bg-secondary disabled:cursor-not-allowed;
+  }
+
+  /* Labels */
+  .label {
+    @apply block text-sm font-semibold text-text-primary mb-2;
+  }
+
+  /* Helper Text */
+  .helper-text {
+    @apply text-small text-text-secondary mt-1;
+  }
+
+  /* Error Text */
+  .error-text {
+    @apply text-small text-status-error mt-1;
+  }
+}
+
+@layer utilities {
+  /* Azulejo Grid Pattern Utility */
+  .azulejo-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+
+  /* Modular Spacing Helpers (8pt system) */
+  .spacing-xs { @apply p-2; }     /* 8px */
+  .spacing-sm { @apply p-4; }     /* 16px */
+  .spacing-md { @apply p-6; }     /* 24px */
+  .spacing-lg { @apply p-8; }     /* 32px */
+  .spacing-xl { @apply p-12; }    /* 48px */
+  .spacing-2xl { @apply p-16; }   /* 64px */
+
+  /* Animations */
+  @keyframes breathe {
+    0%, 100% { opacity: 0.03; }
+    50% { opacity: 0.08; }
+  }
+
+  .animate-breathe {
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out;
+  }
+
+  /* Glassmorphism */
+  .glass-panel {
+    @apply bg-white/40 dark:bg-gray-900/40 backdrop-blur-xl border border-white/30 dark:border-gray-700/30 shadow-lg;
+  }
+
+  /* Fallback for devices that don't support backdrop-blur or prefer reduced motion */
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass-panel {
+      @apply bg-white/90 dark:bg-gray-900/90;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-panel {
+      @apply bg-white/90 dark:bg-gray-900/90;
+      backdrop-filter: none;
+    }
+    .animate-breathe {
+      animation: none;
+    }
+  }
+}

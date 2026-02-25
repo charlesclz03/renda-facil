@@ -1,0 +1,86 @@
+{
+  "login": {
+    "title": "Login",
+    "subtitle": "Access your RendaFacil account",
+    "email": "Email",
+    "password": "Password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "button": "Login",
+    "loading": "Logging in...",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create account",
+    "tagline": "Your rent, secure and easy.",
+    "description": "Legal and compliance platform for rental contracts in Portugal. Institutional authority. Digital efficiency."
+  },
+  "register": {
+    "title": "Create Account",
+    "subtitle": "Fill in your details to get started",
+    "fullName": "Full Name",
+    "confirmPassword": "Confirm Password",
+    "button": "Create Account",
+    "loading": "Creating...",
+    "hasAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "newContract": "New Contract",
+    "activeContracts": "Active Contracts",
+    "pendingSignatures": "Pending Signatures",
+    "monthlyRevenue": "Monthly Revenue",
+    "myContracts": "My Contracts",
+    "noContracts": "No contracts yet",
+    "createFirst": "Create your first contract to get started",
+    "logout": "Logout"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "contracts": "Contracts",
+    "properties": "Properties",
+    "settings": "Settings",
+    "newContract": "New Contract",
+    "basicAccount": "Basic Account",
+    "logout": "Logout"
+  },
+  "dashboardContent": {
+    "awaitingAction": "Awaiting action",
+    "fromContracts": "From {count} contracts",
+    "createFirstContract": "Create First Contract",
+    "address": "Address",
+    "type": "Type",
+    "rent": "Rent",
+    "status": "Status",
+    "date": "Date"
+  },
+  "common": {
+    "loading": "Loading...",
+    "nrau": "100% NRAU Compliant",
+    "signature": "Qualified Signature"
+  },
+  "contracts": {
+    "title": "Contracts",
+    "subtitle": "Manage your rental contracts",
+    "listTitle": "Contracts List",
+    "filter": {
+      "status": "Status",
+      "all": "All",
+      "active": "Active",
+      "pending_signature": "Pending Signature",
+      "draft": "Draft",
+      "signed": "Signed"
+    },
+    "empty": {
+      "title": "No contracts",
+      "subtitle": "Create your first contract to get started."
+    },
+    "error": {
+      "load": "Error loading contracts"
+    },
+    "actions": {
+      "delete": "Delete",
+      "confirmDelete": "Are you sure you want to delete this contract?"
+    }
+  }
+}

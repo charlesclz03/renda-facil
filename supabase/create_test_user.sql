@@ -1,0 +1,57 @@
+-- ============================================================================
+-- Create Test User for RendaFacil (LANDLORD)
+-- ============================================================================
+-- Email: landlord@rendafacil.com
+-- Password: password123
+--
+-- IMPORTANT: 
+-- Creating users via SQL directly in auth.users is complex and not recommended.
+-- Instead, use one of these methods:
+--
+-- METHOD 1 (RECOMMENDED): Use the Registration Page
+-- ------------------------------------------------
+-- 1. Go to: http://localhost:3000/register
+-- 2. Fill in:
+--    - Name: Test Landlord
+--    - Email: landlord@rendafacil.com
+--    - Password: password123
+--    - Confirm password: password123
+-- 3. Click "Criar Conta"
+-- 4. User is created with proper profile!
+--
+-- METHOD 2: Use Supabase Dashboard
+-- ---------------------------------
+-- 1. Go to: Authentication → Users
+-- 2. Click "Add User" → "Create new user"
+-- 3. Email: landlord@rendafacil.com
+-- 4. Password: password123
+-- 5. Check "Auto Confirm User"
+-- 6. Click "Create User"
+--
+-- METHOD 3: Use Supabase Auth Admin API (via SQL function)
+-- ---------------------------------------------------------
+-- This creates the user properly through Supabase's auth system:
+
+-- First, you need to use the Supabase Dashboard or REST API
+-- SQL direct insertion into auth.users is not supported for security reasons
+
+-- ============================================================================
+-- ALTERNATIVE: Create Test Contracts (after user is created)
+-- ============================================================================
+-- Run this AFTER you've created the user via Method 1 or 2
+
+-- Get the user ID first:
+-- SELECT id FROM auth.users WHERE email = 'landlord@rendafacil.com';
+
+-- Then insert test contracts (replace USER_ID with actual ID):
+-- INSERT INTO public.contracts (user_id, status, contract_type, property_address, rent_amount, landlord_details, tenant_details, contract_terms)
+-- VALUES (
+--   'USER_ID_HERE',
+--   'draft',
+--   'residential',
+--   'Rua Example, 123, 1000-001 Lisboa',
+--   850.00,
+--   '{"name":"Test Landlord","nif":"123456789","email":"landlord@rendafacil.com"}',
+--   '{"name":"João Silva","nif":"987654321","email":"tenant@example.com"}',
+--   '{"duration":12,"allowsPets":false,"startDate":"2025-11-01"}'
+-- );

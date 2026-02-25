@@ -1,0 +1,86 @@
+{
+  "login": {
+    "title": "Entrar",
+    "subtitle": "Aceda à sua conta RendaFacil",
+    "email": "Email",
+    "password": "Palavra-passe",
+    "remember": "Lembrar-me",
+    "forgot": "Esqueceu a palavra-passe?",
+    "button": "Entrar",
+    "loading": "A entrar...",
+    "noAccount": "Ainda não tem conta?",
+    "createAccount": "Criar conta",
+    "tagline": "A sua renda, segura e fácil.",
+    "description": "Plataforma legal e de compliance para contratos de arrendamento em Portugal. Autoridade institucional. Eficiência digital."
+  },
+  "register": {
+    "title": "Criar Conta",
+    "subtitle": "Preencha os seus dados para começar",
+    "fullName": "Nome Completo",
+    "confirmPassword": "Confirmar Palavra-passe",
+    "button": "Criar Conta",
+    "loading": "A criar...",
+    "hasAccount": "Já tem conta?",
+    "login": "Entrar"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Bem-vindo",
+    "newContract": "Novo Contrato",
+    "activeContracts": "Contratos Ativos",
+    "pendingSignatures": "Assinaturas Pendentes",
+    "monthlyRevenue": "Renda Mensal",
+    "myContracts": "Os Meus Contratos",
+    "noContracts": "Ainda não tem contratos",
+    "createFirst": "Crie o seu primeiro contrato para começar",
+    "logout": "Sair"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "contracts": "Contratos",
+    "properties": "Imóveis",
+    "settings": "Definições",
+    "newContract": "Novo Contrato",
+    "basicAccount": "Conta Básica",
+    "logout": "Sair"
+  },
+  "dashboardContent": {
+    "awaitingAction": "Aguardam ação",
+    "fromContracts": "De {count} contratos",
+    "createFirstContract": "Criar Primeiro Contrato",
+    "address": "Morada",
+    "type": "Tipo",
+    "rent": "Renda",
+    "status": "Estado",
+    "date": "Data"
+  },
+  "common": {
+    "loading": "A carregar...",
+    "nrau": "100% Conforme NRAU",
+    "signature": "Assinatura Qualificada"
+  },
+  "contracts": {
+    "title": "Contratos",
+    "subtitle": "Gerir os seus contratos de arrendamento",
+    "listTitle": "Lista de Contratos",
+    "filter": {
+      "status": "Estado",
+      "all": "Todos",
+      "active": "Ativo",
+      "pending_signature": "Pendente Assinatura",
+      "draft": "Rascunho",
+      "signed": "Assinado"
+    },
+    "empty": {
+      "title": "Sem contratos",
+      "subtitle": "Crie o seu primeiro contrato para começar."
+    },
+    "error": {
+      "load": "Erro ao carregar contratos"
+    },
+    "actions": {
+      "delete": "Eliminar",
+      "confirmDelete": "Tem a certeza que pretende eliminar este contrato?"
+    }
+  }
+}
